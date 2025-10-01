@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* Modal Base */
+.modal-overlay {
+    @apply fixed inset-0 bg-[rgba(0,0,0,0.3)] flex items-center justify-center z-50 transition-opacity duration-500 ease-out;
+}
+
+.modal-content {
+    @apply bg-white rounded-lg shadow-lg w-full max-w-lg p-6 relative transform transition-all duration-500 ease-out;
+    opacity: 0;
+    scale: 95%;
+}
+
+/* State: Open */
+.modal-open.modal-overlay {
+    @apply opacity-100;
+}
+
+.modal-open .modal-content {
+    opacity: 100%;
+    scale: 100%;
+}
+
+/* State: Close */
+.modal-close.modal-overlay {
+    @apply opacity-0 pointer-events-none;
+}
+
+.modal-close .modal-content {
+    opacity: 0%;
+    scale: 50%;
+}
